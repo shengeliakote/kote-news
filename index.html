@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>კოტე შენგელიას საინფორმაციო გვერდი</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://koteshengelia.netlify.app/" />
+  <meta property="og:title" content="კოტე შენგელიას საინფორმაციო გვერდი" />
+  <meta property="og:description" content="სიახლეები საბერძნეთიდან და ევროპიდან — ავტომატურად განახლებადი საინფორმაციო პორტალი." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-light: #1a325c;
+      --red: #d92626;
+      --red-dark: #b31b1b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1c2434;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 31, 61, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+    .container {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #86efac;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .socials { display: flex; gap: 14px; }
+    .socials a:hover { color: #fff; }
+
+    /* Google Translate styling */
+    #google_translate_element select {
+      background: #1a325c;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .goog-te-banner-frame.skiptranslate { display: none !important; }
+    body { top: 0px !important; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--red));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .logo-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .logo-text span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--navy-light);
+      color: #fff;
+      overflow-x: auto;
+    }
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 4px;
+      padding: 0;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      border-bottom-color: var(--red);
+    }
+
+    /* Status bar */
+    .status-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .status-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .refresh-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .refresh-btn:hover { background: #e2e8f0; }
+
+    /* Main Layout */
+    main { padding: 28px 0 60px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Hero */
+    .hero-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .hero-card:hover { transform: translateY(-2px); }
+    .hero-img {
+      height: 360px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .hero-img h2 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .hero-img p {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      max-width: 720px;
+    }
+    .meta {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 10px;
+    }
+
+    /* News Grid */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      background: var(--red);
+      border-radius: 3px;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(15, 31, 61, 0.1);
+    }
+    .card-img {
+      height: 180px;
+      background-color: var(--navy);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding: 12px;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-body h3 {
+      font-size: 1.02rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .card-body p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .card-meta {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Sidebar */
+    .sidebar-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .popular-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .popular-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .popular-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--red);
+      min-width: 24px;
+    }
+    .popular-item h4 {
+      font-size: 0.88rem;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .popular-item span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .quick-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: background 0.2s;
+    }
+    .quick-link:hover { background: #e2e8f0; }
+
+    /* Article Reader Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 31, 61, 0.75);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(2px);
+    }
+    .modal-overlay.open { display: grid; }
+    .modal {
+      background: var(--surface);
+      width: min(780px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px 0 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15,31,61,0.85);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+    }
+    .modal-hero {
+      height: 280px;
+      background-color: var(--navy);
+      background-size: cover;
+      background-position: center;
+    }
+    .modal-content { padding: 26px; }
+    .modal-content h2 {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin: 10px 0;
+      line-height: 1.35;
+    }
+    .modal-body-text {
+      font-size: 0.98rem;
+      color: #334155;
+      line-height: 1.75;
+    }
+    .modal-body-text p { margin-bottom: 14px; }
+    .modal-body-text img { border-radius: 8px; margin: 14px 0; }
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn:hover { background: var(--navy-light); }
+    .btn-red { background: var(--red); }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-fb {
+      background: #1877f2;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-fb:hover { background: #145dbf; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .hero-img { height: 280px; padding: 20px; }
+      .hero-img h2 { font-size: 1.3rem; }
+      .search-box { max-width: 100%; width: 100%; }
+      .modal-content { padding: 18px; }
+      .modal-hero { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        ავტომატური სიახლეები — იკითხება პირდაპირ ამ გვერდზე
+      </div>
+      <div class="topbar-right">
+        <div id="google_translate_element"></div>
+        <div class="socials">
+          <a href="https://www.facebook.com" target="_blank">Facebook</a>
+          <a href="https://www.tiktok.com" target="_blank">TikTok</a>
+          <a href="https://telegram.org" target="_blank">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo" onclick="location.reload()">
+        <div class="logo-badge">კშ</div>
+        <div class="logo-text">
+          <h1>კოტე შენგელიას საინფორმაციო გვერდი</h1>
+          <span>სიახლეები საბერძნეთიდან და ევროპიდან</span>
+        </div>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="მოძებნე სიახლე..." oninput="renderNews()">
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <ul class="nav-list">
+        <li><button class="nav-btn active" onclick="renderNews('ყველა', this)">ყველა სიახლე</button></li>
+        <li><button class="nav-btn" onclick="renderNews('საბერძნეთი', this)">საბერძნეთი (ბერძნული მედია)</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="container status-inner">
+      <span id="status-text">სიახლეები იტვირთება...</span>
+      <button class="refresh-btn" onclick="loadAllFeeds()">განახლება ↻</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="container">
+    <div class="layout">
+      <div>
+        <div id="hero-container"></div>
+        <h2 class="section-title" id="section-heading">უახლესი სიახლეები</h2>
+        <div class="news-grid" id="news-grid"></div>
+      </div>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3 class="section-title">ყველაზე ბოლო</h3>
+          <div id="popular-list"></div>
+        </div>
+
+        <div class="sidebar-box">
+          <h3 class="section-title">სასარგებლო ბმულები</h3>
+          <a href="https://greece.mfa.gov.ge" target="_blank" class="quick-link">🏛️ საქართველოს საელჩო ათენში <span>→</span></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- On-Site Article Reader Modal -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal(null, true)" aria-label="დახურვა">×</button>
+      <div class="modal-hero" id="modal-hero"></div>
+      <div class="modal-content">
+        <span class="badge" id="modal-cat"></span>
+        <h2 id="modal-title"></h2>
+        <div class="meta" style="color: var(--muted); margin-bottom: 16px;" id="modal-date"></div>
+        <div class="modal-body-text" id="modal-body"></div>
+        <div class="share-bar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="modal-fb-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-fb">Facebook-ზე გაზიარება</a>
+            <button class="btn" onclick="copyArticleLink()">ლინკის კოპირება</button>
+            <a id="modal-source-link" href="#" target="_blank" class="btn btn-outline">ორიგინალი წყარო ↗</a>
+          </div>
+          <button class="btn btn-red" onclick="closeModal(null, true)">დახურვა</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 <strong>კოტე შენგელიას საინფორმაციო გვერდი</strong>. ყველა სიახლე იხსნება პირდაპირ ამ გვერდზე.</p>
+    </div>
+  </footer>
+
+  <!-- Google Translate Widget -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'auto',
+        includedLanguages: 'ka,el,en',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80";
+
+    const FEEDS = [
+      { name: "protothema.gr", url: "https://www.protothema.gr/rss/", group: "საბერძნეთი" },
+      { name: "iefimerida.gr", url: "https://www.iefimerida.gr/rss.xml", group: "საბერძნეთი" },
+      { name: "kathimerini.gr", url: "https://www.kathimerini.gr/infeeds/rss/nx-rss-feed.xml", group: "საბერძნეთი" },
+      { name: "greekreporter.com", url: "https://greekreporter.com/feed/", group: "საბერძნეთი", lang: "en" }
+    ];
+
+    let allArticles = [];
+    let currentCategory = "ყველა";
+    let currentArticle = null;
+
+    function stripHtml(html) {
+      const div = document.createElement("div");
+      div.innerHTML = html || "";
+      return (div.textContent || div.innerText || "").trim();
+    }
+
+    function formatDate(dateStr) {
+      try {
+        const d = new Date(dateStr);
+        return d.toLocaleString("ka-GE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+      } catch {
+        return "უახლესი";
+      }
+    }
+
+    function sanitizeArticleHtml(rawHtml) {
+      const div = document.createElement("div");
+      div.innerHTML = rawHtml || "";
+      div.querySelectorAll("script, iframe, style").forEach(el => el.remove());
+      return div.innerHTML;
+    }
+
+    async function fetchViaXmlProxy(feed) {
+      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(feed.url)}`;
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error("Proxy failed");
+      const xmlText = await res.text();
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(xmlText, "text/xml");
+      const items = Array.from(xml.querySelectorAll("item")).slice(0, 6);
+      return items.map(item => {
+        const title = item.querySelector("title")?.textContent?.trim() || "";
+        const link = item.querySelector("link")?.textContent?.trim() || "";
+        const pubDate = item.querySelector("pubDate")?.textContent?.trim() || "";
+        const fullHtml = item.querySelector("encoded")?.textContent || item.querySelector("description")?.textContent || "";
+        const rawText = stripHtml(fullHtml);
+        const shortDesc = rawText.length > 140 ? rawText.slice(0, 140) + "..." : rawText;
+        let img = FALLBACK_IMG;
+        const enclosure = item.querySelector("enclosure");
+        const mediaContent = item.getElementsByTagName("media:content")[0] || item.getElementsByTagName("media:thumbnail")[0];
+        if (enclosure && enclosure.getAttribute("url")) img = enclosure.getAttribute("url");
+        else if (mediaContent && mediaContent.getAttribute("url")) img = mediaContent.getAttribute("url");
+        return {
+          title,
+          excerpt: shortDesc || "წასაკითხად დააჭირეთ სტატიას.",
+          fullHtml: sanitizeArticleHtml(fullHtml) || `<p>${shortDesc || "სრული ტექსტი ხელმისაწვდომია წყაროზე."}</p>`,
+          date: formatDate(pubDate),
+          timestamp: new Date(pubDate).getTime() || Date.now(),
+          category: feed.group,
+          source: feed.name,
+          lang: feed.lang || "el",
+          img,
+          link
+        };
+      });
+    }
+
+    async function fetchFeed(feed) {
+      try {
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
+          return data.items.slice(0, 6).map(item => {
+            const fullHtml = item.content || item.description || "";
+            const rawText = stripHtml(fullHtml);
+            const shortDesc = rawText.length > 140 ? rawText.slice(0, 140) + "..." : rawText;
+            const img = item.thumbnail || (item.enclosure && item.enclosure.link) || FALLBACK_IMG;
+            return {
+              title: item.title,
+              excerpt: shortDesc || "წასაკითხად დააჭირეთ სტატიას.",
+              fullHtml: sanitizeArticleHtml(fullHtml) || `<p>${shortDesc || "სრული ტექსტი ხელმისაწვდომია წყაროზე."}</p>`,
+              date: formatDate(item.pubDate),
+              timestamp: new Date(item.pubDate).getTime() || Date.now(),
+              category: feed.group,
+              source: feed.name,
+              lang: feed.lang || "el",
+              img: img,
+              link: item.link
+            };
+          });
+        }
+      } catch (e) {
+        console.warn("rss2json failed for", feed.name, e);
+      }
+      return await fetchViaXmlProxy(feed);
+    }
+
+    async function translateToGeorgian(text, sourceLang = "el") {
+      if (!text || text.trim().length === 0) return text;
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=ka&dt=t&q=${encodeURIComponent(text)}`;
+        const res = await fetch(url);
+        if (!res.ok) return text;
+        const data = await res.json();
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          return data[0].map(part => part[0]).join("");
+        }
+      } catch (e) {
+        console.warn("Auto-translate failed:", e);
+      }
+      return text;
+    }
+
+    async function loadAllFeeds() {
+      const statusText = document.getElementById("status-text");
+      statusText.textContent = "მიმდინარეობს ბერძნული სიახლეების განახლება...";
+
+      const results = await Promise.allSettled(FEEDS.map(fetchFeed));
+      let combined = [];
+      results.forEach(r => {
+        if (r.status === "fulfilled") combined = combined.concat(r.value);
+      });
+
+      combined.sort((a, b) => b.timestamp - a.timestamp);
+
+      statusText.textContent = "მიმდინარეობს ბერძნული სიახლეების ქართულად თარგმნა...";
+      const translatedCombined = await Promise.all(
+        combined.map(async (item) => {
+          if (item.category === "საბერძნეთი") {
+            const [trTitle, trExcerpt] = await Promise.all([
+              translateToGeorgian(item.title, item.lang || "el"),
+              translateToGeorgian(item.excerpt, item.lang || "el")
+            ]);
+            return {
+              ...item,
+              title: trTitle,
+              excerpt: trExcerpt,
+              fullHtml: `<p>${trExcerpt}</p><hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;"><p style="font-size:0.85rem;color:#64748b;"><em>ორიგინალი ტექსტი:</em></p>${item.fullHtml}`
+            };
+          }
+          return item;
+        })
+      );
+
+      allArticles = translatedCombined.map((item, index) => ({ ...item, id: index }));
+
+      if (allArticles.length > 0) {
+        statusText.textContent = `ავტომატურად განახლებულია • სულ ${allArticles.length} სიახლე (სტატიები იხსნება პირდაპირ ამ გვერდზე)`;
+      } else {
+        statusText.textContent = "სიახლეების ჩამოტვირთვა დროებით ვერ მოხერხდა. სცადეთ განახლება.";
+      }
+
+      renderNews(currentCategory);
+
+      // If opened from a shared link (?article=...), auto-open that article
+      const params = new URLSearchParams(window.location.search);
+      const targetLink = params.get("article");
+      if (targetLink) {
+        const match = allArticles.find(a => a.link === targetLink);
+        if (match) openModal(match.id);
+      }
+    }
+
+    function renderNews(cat, btn) {
+      if (cat) currentCategory = cat;
+      if (btn) {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const filtered = allArticles.filter(a => {
+        const matchCat = currentCategory === "ყველა" || a.category === currentCategory;
+        const matchQ = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.source.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const heroContainer = document.getElementById("hero-container");
+      const grid = document.getElementById("news-grid");
+      const popular = document.getElementById("popular-list");
+
+      if (filtered.length === 0) {
+        heroContainer.innerHTML = "";
+        grid.innerHTML = `<p style="color:var(--muted);">სიახლეები ვერ მოიძებნა.</p>`;
+        return;
+      }
+
+      const hero = filtered[0];
+      heroContainer.innerHTML = `
+        <article class="hero-card" onclick="openModal(${hero.id})">
+          <div class="hero-img" style="background-image: linear-gradient(to top, rgba(15,31,61,0.92), rgba(15,31,61,0.25)), url('${hero.img}')">
+            <span class="badge">${hero.category} • ${hero.source}</span>
+            <h2>${hero.title}</h2>
+            <p>${hero.excerpt}</p>
+            <div class="meta">${hero.date} • წაიკითხე ამავე გვერდზე →</div>
+          </div>
+        </article>
+      `;
+
+      grid.innerHTML = filtered.slice(1).map(a => `
+        <article class="card" onclick="openModal(${a.id})">
+          <div class="card-img" style="background-image:url('${a.img}')">
+            <span class="badge">${a.source}</span>
+          </div>
+          <div class="card-body">
+            <h3>${a.title}</h3>
+            <p>${a.excerpt}</p>
+            <div class="card-meta">
+              <span>${a.date}</span>
+              <span style="color:var(--red); font-weight:600;">წაკითხვა →</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      popular.innerHTML = allArticles.slice(0, 6).map((a, idx) => `
+        <div class="popular-item" onclick="openModal(${a.id})">
+          <div class="popular-num">${idx + 1}</div>
+          <div>
+            <h4>${a.title}</h4>
+            <span>${a.source} • ${a.date}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      const a = allArticles.find(x => x.id === id);
+      if (!a) return;
+      currentArticle = a;
+      document.getElementById("modal-hero").style.backgroundImage = `url('${a.img}')`;
+      document.getElementById("modal-cat").textContent = `${a.category} • ${a.source}`;
+      document.getElementById("modal-title").textContent = a.title;
+      document.getElementById("modal-date").textContent = a.date;
+      document.getElementById("modal-body").innerHTML = a.fullHtml;
+      document.getElementById("modal-source-link").href = a.link || "#";
+      const shareUrl = a.link
+        ? `${window.location.origin}/share?u=${encodeURIComponent(a.link)}`
+        : window.location.origin + "/";
+      const fbShareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
+      document.getElementById("modal-fb-link").href = fbShareUrl;
+      document.getElementById("modal-overlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(e, force) {
+      if (force || (e && e.target.id === "modal-overlay")) {
+        document.getElementById("modal-overlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function copyArticleLink() {
+      const url = currentArticle?.link
+        ? `${window.location.origin}/share?u=${encodeURIComponent(currentArticle.link)}`
+        : window.location.origin + "/";
+      navigator.clipboard?.writeText(url);
+      alert("სტატიის ლინკი დაკოპირდა!");
+    }
+
+    loadAllFeeds();
+  </script>
+</body>
+</html>
